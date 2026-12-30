@@ -14,6 +14,12 @@ It's safe to do so at any time; this mod makes no changes to your save files.
 
 As with most patch mods, you must load the Harmony mod and any of the Nice*Tab mods before this one.
 
+## Use of Artificial Intelligence
+
+* No Artificial Intelligence was used when writing the code within this mod.
+* Artificial Intelligence was used during creation of the mod's preview and icon artwork.
+  I'm a cybersecurity specialist and software engineer, not a graphic designer.
+
 ## Set up and build
 
 1. Install [Visual Studio Code](https://code.visualstudio.com/) and the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
