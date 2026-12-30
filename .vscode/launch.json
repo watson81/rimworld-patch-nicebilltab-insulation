@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Start RimWorld 1.7+",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "Build Debug",
+      "program": "C:/Program Files (x86)/Steam/steamapps/common/RimWorld/RimWorld.exe",
+      "args": [],
+      "cwd": "C:/Program Files (x86)/Steam/steamapps/common/RimWorld",
+      "console": "externalTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Attach to RimWorld 1.7+",
+      "type": "coreclr",
+      "request": "attach",
+      "processId": "${command:pickProcess}"
+    }
+  ]
+}

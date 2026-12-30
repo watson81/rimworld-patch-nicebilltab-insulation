@@ -1,0 +1,65 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>14.0</LangVersion>
+    <ModRoot>$(MSBuildProjectDirectory)/../mod/$(MSBuildProjectName)</ModRoot>
+    <RimWorldGameDir Condition="'$(RimWorldGameDir)' == '' and '$(OS)' == 'Windows_NT'">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldGameDir>
+    <RimWorldModsDir Condition="'$(RimWorldModsDir)' == '' and '$(RimWorldGameDir)' != ''">$(RimWorldGameDir)/Mods</RimWorldModsDir>
+    <RimWorldVersion>1.7</RimWorldVersion>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>portable</DebugType>
+    <Optimize>false</Optimize>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugSymbols>false</DebugSymbols>
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(RimWorldVersion)' == '1.7'">
+    <PackageReference Include="Krafs.RimWorld.Ref" Version="[1.7.5041]" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Lib.Harmony.Thin" Version="3.0.0-rc.13" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <_ModSymbols Include="$(RimWorldVersion)/Assemblies/$(TargetName).pdb" />
+  </ItemGroup>
+
+  <Target Name="StageModAssembly" AfterTargets="Build" Condition="'$(RimWorldVersion)' != ''">
+    <ItemGroup>
+      <_ModAssemblyOutput Include="$(TargetPath)" />
+      <_ModAssemblyOutput Include="$(TargetDir)$(TargetName).pdb" Condition="'$(Configuration)' == 'Debug'" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_ModAssemblyOutput)" DestinationFolder="$(ModRoot)/$(RimWorldVersion)/Assemblies" SkipUnchangedFiles="true" />
+    <Delete Condition="'$(Configuration)' == 'Release'" Files="$(ModRoot)/$(RimWorldVersion)/Assemblies/$(TargetName).pdb;$(TargetDir)$(TargetName).pdb;$(IntermediateOutputPath)$(TargetName).pdb" />
+  </Target>
+
+  <Target Name="DeployRimWorldMod" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true' and '$(DeployRimWorldMod)' != 'false' and '$(RimWorldModsDir)' != ''">
+    <Warning Condition="!Exists('$(RimWorldModsDir)')" Text="RimWorld deployment skipped: '$(RimWorldModsDir)' was not found. Set RimWorldModsDir to the game's local Mods folder." />
+    <ItemGroup Condition="Exists('$(RimWorldModsDir)')">
+      <_ModAboutFile Include="$(ModRoot)/About/**/*" />
+    </ItemGroup>
+    <ItemGroup Condition="Exists('$(RimWorldModsDir)')">
+      <_RimWorldDeployFile Include="LoadFolders.xml;$(RimWorldVersion)/Assemblies/$(TargetName).dll" />
+      <_RimWorldDeployFile Include="@(_ModAboutFile->'About/%(RecursiveDir)%(Filename)%(Extension)')" />
+      <_RimWorldDeployFile Include="@(_ModSymbols)" Condition="'$(Configuration)' == 'Debug'" />
+    </ItemGroup>
+    <Copy Condition="'@(_RimWorldDeployFile)' != ''" SourceFiles="@(_RimWorldDeployFile->'$(ModRoot)/%(Identity)')" DestinationFiles="@(_RimWorldDeployFile->'$(RimWorldModsDir)/$(MSBuildProjectName)/%(Identity)')" SkipUnchangedFiles="true" />
+    <Copy Condition="Exists('$(RimWorldModsDir)') and Exists('$(MSBuildProjectDirectory)/../LICENSE')" SourceFiles="$(MSBuildProjectDirectory)/../LICENSE" DestinationFolder="$(RimWorldModsDir)/$(MSBuildProjectName)/About" SkipUnchangedFiles="true" />
+    <Delete Condition="'$(Configuration)' == 'Release' and Exists('$(RimWorldModsDir)')" Files="@(_ModSymbols->'$(RimWorldModsDir)/$(MSBuildProjectName)/%(Identity)')" />
+    <Message Condition="'@(_RimWorldDeployFile)' != ''" Importance="High" Text="RimWorld mod deployed to $(RimWorldModsDir)/$(MSBuildProjectName)" />
+  </Target>
+
+  <Target Name="CleanRimWorldMod">
+    <RemoveDir Condition="'$(RimWorldModsDir)' != ''" Directories="$(RimWorldModsDir)/$(MSBuildProjectName)" />
+    <RemoveDir Directories="$(MSBuildProjectDirectory)/bin;$(MSBuildProjectDirectory)/obj" />
+    <Delete Files="$(ModRoot)/$(RimWorldVersion)/Assemblies/$(MSBuildProjectName).dll;@(_ModSymbols->'$(ModRoot)/%(Identity)')" />
+    <Message Importance="High" Text="Cleaned build outputs and any deployed mod." />
+  </Target>
+</Project>
