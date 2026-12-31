@@ -7,6 +7,14 @@
     <RimWorldGameDir Condition="'$(RimWorldGameDir)' == '' and '$(OS)' == 'Windows_NT'">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldGameDir>
     <RimWorldModsDir Condition="'$(RimWorldModsDir)' == '' and '$(RimWorldGameDir)' != ''">$(RimWorldGameDir)/Mods</RimWorldModsDir>
     <RimWorldVersion>1.7</RimWorldVersion>
+
+    <!-- Information embedded in the DLL -->
+    <Copyright>Copyright © 2026 Patrick Watson, licensable under LGPL-2.1-only</Copyright>
+    <Product>Patch NiceBillTab's Apparel Insulation</Product>
+    <AssemblyTitle>This RimWorld mod fixes a temperature calculation bug in Andromeda's Nice*Tab mods.</AssemblyTitle>
+
+    <Version>1.0.1</Version>
+
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
