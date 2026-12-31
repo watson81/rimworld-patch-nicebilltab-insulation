@@ -1,18 +1,25 @@
 # Patch NiceBillTab's Apparel Insulation
 
-Andromeda's Nice*Tab mods miscalculate insulation protection values when using Fahrenheit.
-This mod corrects it.
+This mod fixes a bug in Andromeda's Nice*Tab mods, causing insulation protection values to be miscalculated when using Fahrenheit.
+
+For example, a Synthread T-shirt in vanilla RimWorld provides 8.7F cold insulation and 4F heat insulation.
+The Nice*Tab mods report these values correctly for Celsius and Kelvin, but a bug causes it to be reported as 40.7 and 36.0 respectively in Fahrenheit.
+
+**You only need this mod if you are using Fahrenheit units.**
 
 Mods currently supported:
 
 * NiceBillTab
 * NiceInventoryTab
 
-Neither mod is required, and a warning will be issued in the developer console if either no mods are installed or if Andromeda has corrected their mods.
+Neither mod is required, and a warning will be issued in the developer console if it makes no changes.
+That can happen if you don't have either mod installed or if Andromeda has applied the fix to their mods.
 In this case, you should consider removing this mod.
-It's safe to do so at any time; this mod makes no changes to your save files.
 
-As with most patch mods, you must load the Harmony mod and any of the Nice*Tab mods before this one.
+**It is safe to add or remove this mod at any time; this mod makes no changes to your save files.**
+
+You must load the Harmony mod and any of the Nice*Tab mods before this one.
+RimWorld will force this configuration, so you shouldn't need to worry about load order.
 
 ## Use of Artificial Intelligence
 
@@ -99,6 +106,19 @@ If Windows denies writes under `Program Files (x86)`, build with the stage-only 
   You may need to update Harmony as well.
 * **Mod isn't listed:** Check that `About.xml` sits directly under `Mods/PatchNBTApparelInsulation/About`, and that you copied the mod payload, not the whole VS Code project.
 
+## Release Checklist
+
+1. [ ] Increment version number in [PatchNBTApparelInsulation.csproj](src/PatchNBTApparelInsulation.csproj)
+2. [ ] Copy new version number to [About.xml](mod/PatchNBTApparelInsulation/About/About.xml)
+3. [ ] Update [Changelog.md](mod/PatchNBTApparelInsulation/About/Changelog.md)
+4. [ ] Update this Readme, the Steam Workshop description, and [About.xml](mod/PatchNBTApparelInsulation/About/About.xml) description if needed
+5. [ ] Build & Deploy Release version
+   * [ ] Verify the PDB was not deployed
+   * [ ] Verify the DLL is stamped with the correct version numbers
+6. [ ] Upload to the Steam Workshop using RimWorld Mod menu
+7. [ ] Copy changelog entry to Steam Workshop
+
 ## Licensing & Trademarks
 
-This is an independent project unaffiliated with Andromeda, and licensed under the GNU Lesser General Public License 2.1 (LGPL-2.1-only).
+This is an independent project unaffiliated with Andromeda or Ludeon.
+The mod is licensed under the GNU Lesser General Public License 2.1 (LGPL-2.1-only).
